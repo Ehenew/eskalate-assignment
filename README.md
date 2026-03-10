@@ -1,63 +1,57 @@
-# AI Experts Assignment (JS/TS)
+# AI Software Engineer Assignment (JS/TS)
 
 This assignment evaluates your ability to:
 
-- set up a small JavaScript/TypeScript project to run reliably (locally + in Docker),
-- pin dependencies for reproducible installs,
-- write focused tests to reproduce a bug,
-- implement a minimal, reviewable fix.
+- Set up a small JavaScript/TypeScript project to run reliably (locally + in Docker)
+- Pin dependencies for reproducible installs
+- Write focused tests to reproduce a bug
+- Implement a minimal, reviewable fix
 
-## What you will do
+## Running Tests Locally
 
-### 1) Dockerfile (required)
+Make sure you have Node.js installed, then run:
 
-Create a `Dockerfile` so the project can run the test suite in a non-interactive, CI-style environment.
+```bash
+npm install
+npm test
+```
 
-Requirements:
+## Running Tests with Docker
 
-- Your Docker image must run the test suite by default using npm test.
-- Ensure npm test works in a clean environment (Docker) without manual steps.
-- The build must install dependencies from package.json using npm install.
-- The image must run tests by default (use: `CMD ["npm", "test"]`).
+Make sure you have Docker installed, then run:
 
-### 2) Pin dependencies (required)
+```bash
+docker build -t assignment .
+docker run assignment
+```
 
-- Pin dependency versions in package.json (no ^ / ~; use exact x.y.z).
-- Do not commit lockfiles (package-lock.json, yarn.lock, pnpm-lock.yaml).
+## What Was Done
 
-### 3) README updates (required)
+### 1. Dockerfile
+A Dockerfile was created to run the test suite in a clean, non-interactive CI-style environment. It installs dependencies via `npm install` and runs tests by default using `CMD ["npm", "test"]`.
 
-Update this README to include:
+### 2. Pinned Dependencies
+All dependency versions in `package.json` are pinned to exact x.y.z versions (no ^ or ~). No lockfiles are committed.
 
-- how to run the tests locally,
-- how to build and run tests with Docker.
+### 3. Bug Fix
+A bug was identified in `src/httpClient.ts` where the OAuth2 token refresh logic failed to handle the case where `oauth2Token` was set to a plain object (not an instance of `OAuth2Token`). The fix adds an explicit `instanceof` check so any non-null, non-`OAuth2Token` value triggers a refresh.
 
-### 4) Find + fix a bug (required)
+Tests were written to reproduce the bug (failing before the fix) and verify the fix is correct.
 
-There is a bug somewhere in this repository.
+See `EXPLANATION.md` for full details.
 
-Your tasks:
+## Project Structure
 
-- Identify the bug.
-- Apply the smallest possible fix to make the tests pass.
-- Keep the change minimal and reviewable (no refactors).
-
-## Constraints
-
-- Keep changes minimal and reviewable.
-- Do not refactor unrelated code.
-- Do not introduce extra tooling unless required.
-- You may add tests and the smallest code change needed to fix the bug.
-
-### 5) EXPLANATION.md (required)
-
-Create `EXPLANATION.md` (max 250 words) containing:
-
-- **What was the bug?**
-- **Why did it happen?**
-- **Why does your fix solve it?**
-- **One realistic case / edge case your tests still don’t cover**
-
-## Submission
-
-- Submit a public GitHub repository URL containing your solution to the Google form link provided.
+```text
+.
+├── src/
+│   ├── httpClient.ts
+│   └── tokens.ts
+├── tests/
+│   └── httpClient.test.ts
+├── Dockerfile
+├── EXPLANATION.md
+├── package.json
+├── .gitignore
+└── README.md
+```

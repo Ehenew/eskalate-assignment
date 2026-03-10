@@ -1,6 +1,6 @@
-import { HttpClient } from "../src/httpClient";
-import { OAuth2Token } from "../src/tokens";
-import { describe, test, expect } from "vitest";
+import { describe, expect, test } from "vitest"
+import { HttpClient } from "../src/httpClient"
+import { OAuth2Token } from "../src/tokens"
 
 describe("HttpClient OAuth2 behavior", () => {
   test("api=true sets Authorization header when token is valid", () => {
